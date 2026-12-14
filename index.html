@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ml"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HYZCART - Shopwise Model</title>
+<title>HYZCART - Kerala</title>
 <style>
 *{box-sizing:border-box;font-family:system-ui} body{margin:0;background:#fff;color:#111}
 header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #eee;position:sticky;top:0;background:#fff;z-index:20}
@@ -29,10 +29,10 @@ footer h3{font-size:22px} footer a{color:#ddd;text-decoration:none;display:block
 .admProd img{width:44px;height:44px;object-fit:cover;border-radius:8px}
 .admProd span{flex:1;font-size:14px}
 .admProd button{background:#e53935;color:#fff;border:0;border-radius:8px;padding:8px 10px;cursor:pointer}
-</style></head>
+input[type=radio]{width:auto}#adminOrders{white-space:pre-wrap;overflow-wrap:anywhere}#sync{display:block;margin:8px 16px;color:#555}.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),420px));justify-content:center}body{max-width:1240px;margin:auto}button{cursor:pointer}#account{overflow-wrap:anywhere}</style></head>
 <body>
 
-<header><div class="logo">🛒 HYZ<span>CART</span></div><button class="hamburger" onclick="toggleDrawer()">☰</button></header>
+<header><div class="logo">🛒 HYZ<span>CART</span></div><button class="hamburger" onclick="toggleDrawer()">☰</button><button class="btn2" onclick="openModal('cartModal')">Cart · <span id="badge">0</span></button></header><small id="sync">Connecting…</small>
 
 <div class="drawer" id="drawer">
 <div style="display:flex;justify-content:space-between;align-items:center"><div class="logo">🛒 HYZ<span>CART</span></div><button onclick="toggleDrawer()" style="font-size:28px;border:0;background:#fff">✕</button></div>
@@ -42,7 +42,7 @@ footer h3{font-size:22px} footer a{color:#ddd;text-decoration:none;display:block
 <a onclick="closeDrawer();filterCat('All')">SHOP ▼</a>
 <a onclick="closeDrawer();openModal('adminModal')">ADMIN PANEL</a>
 <a onclick="closeDrawer();openModal('cartModal')">CART 🛒 (<span id="cartCount2">0</span>)</a>
-<a onclick="closeDrawer()">CONTACT US</a>
+<a href="mailto:hyzcart@gmail.com">CONTACT US</a>
 <div style="display:flex;gap:16px;align-items:center;margin-top:12px"><span style="font-size:22px">🔍</span><span style="font-size:22px">🛒 <span style="background:#ff2a5a;color:#fff;border-radius:50%;padding:2px 7px;font-size:13px" id="cartBadge">0</span></span></div>
 </div>
 
@@ -61,32 +61,24 @@ footer h3{font-size:22px} footer a{color:#ddd;text-decoration:none;display:block
 <footer>
 <h3>Contact info</h3>
 <p>📍 Hyzcart, Kerala, India</p><p>✉️ hyzcart@gmail.com</p>
-<div class="social"><span style="background:#3b5998">f</span><span style="background:#1da1f2">🐦</span><span style="background:#dd4b39">G+</span><span style="background:#ff0000">▶</span><span style="background:#21759b">W</span></div>
-<div class="footGrid">
-<div><h3>Useful Links</h3><a>About Us</a><a>FAQ</a><a>Location</a><a>Affiliates</a><a>Contact</a></div>
-<div><h3>My Account</h3><a onclick="openModal('loginModal')">My Account</a><a>Discount</a><a>Returns</a><a onclick="openModal('cartModal')">Orders History</a><a>Order Tracking</a></div>
-</div>
-<h3>Newsletter</h3><p>If you want to get an email from us every time we have a new special offer, then sign up here!</p>
-<div class="news"><input placeholder="Enter your email"><button>✓</button></div>
-<p style="text-align:center;color:#999;margin-top:16px">© 2026 Hyzcart - Hyzin Smart Cradle</p>
+<a href="mailto:hyzcart@gmail.com">Email us</a><p style="text-align:center;color:#999;margin-top:16px">© 2026 Hyzcart - Hyzin Smart Cradle</p>
 </footer>
 
 <!-- LOGIN -->
-<div class="modal" id="loginModal"><div><h2>Login / Signup</h2><input id="email" placeholder="Email"><input id="pass" type="password" placeholder="Password"><div style="display:flex;gap:8px"><button class="btn2" onclick="doLogin()">Login</button><button class="btn2" onclick="doLogin()">Signup</button></div><button onclick="closeModal('loginModal')">Close</button></div></div>
+<div class="modal" id="loginModal" style="z-index:200"><div><h2>Login / Signup</h2><p id="account"></p><button hidden id="signout" onclick="auth.signOut()">Sign out</button><div id="credentials"><input id="email"  placeholder="Email"><input id="pass" type="password" placeholder="Password"><div style="display:flex;gap:8px"><button class="btn2" onclick="doLogin()">Login</button><button class="btn2" onclick="doLogin(true)">Signup</button></div></div><button onclick="closeModal('loginModal')">Close</button></div></div>
 
 <!-- CART -->
 <div class="modal" id="cartModal"><div><h2>Your Cart</h2><div id="cartItems"></div><h3 id="total">Total: ₹0</h3>
-<div style="background:#eaffef;padding:14px;border-radius:12px;text-align:center;border:2px solid #0a7a2b">
-<b>✅ QR Payment - 100% Work</b><br><img id="qrImg" style="width:200px;height:200px;background:#fff;padding:8px;border-radius:12px"><br>
+<div id="upiPanel" style="background:#eaffef;padding:14px;border-radius:12px;text-align:center;border:2px solid #0a7a2b">
+<b>UPI · Verify the recipient before paying</b><br><img id="qrImg" style="width:200px;height:200px;background:#fff;padding:8px;border-radius:12px"><br>
 <button class="btn2" style="background:#4285F4;color:#fff" onclick="copyUPI()">📋 Copy UPI - mashoodtnl-3@okhdfcbank</button><br><br>
 <button class="btn2" style="background:#25D366;color:#fff" onclick="openGPay()">📱 GPay App തുറക്കുക</button>
 </div>
 <h3>Payment</h3>
 <label><input type="radio" name="pay" value="GPay" checked> GPay / UPI - QR Scan</label><br>
-<label><input type="radio" name="pay" value="Card"> Card - Debit / Credit</label><br>
 <label><input type="radio" name="pay" value="COD"> Cash - Cash on Delivery</label><br>
 <input id="utrInput" placeholder="GPay UTR / Transaction ID"><input id="custName" placeholder="Your Name"><input id="custPhone" placeholder="Phone"><textarea id="custAddr" placeholder="Full Address"></textarea>
-<button class="btn2" style="background:#0a7a2b;color:#fff;width:100%" onclick="paymentDone()">✅ Payment Done - Order അയക്കുക</button>
+<button class="btn2" style="background:#0a7a2b;color:#fff;width:100%" id="submitOrder" onclick="paymentDone()">Place order</button>
 <button onclick="closeModal('cartModal')">Close</button></div></div>
 
 <!-- ADMIN -->
@@ -106,60 +98,118 @@ footer h3{font-size:22px} footer a{color:#ddd;text-decoration:none;display:block
 <h3>Orders</h3><div id="adminOrders"><small>Orders ഇവിടെ വരും</small></div>
 <button onclick="closeModal('adminModal')">Close</button></div></div>
 
-<script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script><script>
 const DEFAULT_PRODUCTS=[
  {id:1,name:"Hyzin Smart Cradle",price:4999,old:9999,cat:"Cradle",img:"https://picsum.photos/600/400?random=1",desc:"Auto Swing | Tharattu | App Control"}
 ];
-let products=loadProducts();
+let products=DEFAULT_PRODUCTS.slice();
 let cart=[]; let currentCat='All'; let selectedCat='Cradle'; let uploadedPhoto='';
 
-function loadProducts(){
- try{let s=localStorage.getItem('hyz_products'); if(s){let a=JSON.parse(s); if(Array.isArray(a)) return a;}}catch(e){}
- return DEFAULT_PRODUCTS.slice();
-}
-function saveProducts(){
- try{localStorage.setItem('hyz_products',JSON.stringify(products));}
- catch(e){alert('Photo വലുതാണ് - Save ആയില്ല. Photo Link (URL) ഉപയോഗിക്കുക.');}
-}
 function toggleDrawer(){let d=document.getElementById('drawer'); d.style.display=d.style.display==='block'?'none':'block'} function closeDrawer(){document.getElementById('drawer').style.display='none'}
 function filterCat(c,btn){currentCat=c; document.querySelectorAll('.catrow button').forEach(b=>b.classList.remove('active')); if(btn) btn.classList.add('active'); render();}
 function render(){let q=(document.getElementById('searchBox').value||'').toLowerCase(); let list=products.filter(p=>(currentCat==='All'||p.cat===currentCat)&&p.name.toLowerCase().includes(q));
-document.getElementById('productGrid').innerHTML=list.map(p=>`<div class="prod"><div class="imgwrap"><img src="${p.img}" onerror="this.src='https://picsum.photos/600/400?random=9'"><div class="icons"><span onclick="addToCart(${p.id})">🛒</span><span onclick="alert('Saved to Wishlist')">♡</span><span>🔖</span></div></div><div class="prodBody"><h3>${p.name}</h3><p>${p.desc}</p><div class="price"><b>₹${p.price}</b> <s>₹${p.old}</s></div><button class="addBtn" onclick="addToCart(${p.id})">🛒 Add To Cart</button></div></div>`).join('')||'<p style="padding:0 16px">No products</p>';
+document.getElementById('productGrid').innerHTML=list.map(p=>`<div class="prod"><div class="imgwrap"><img src="${esc(p.img)}" onerror="this.style.visibility='hidden'"><div></div></div><div class="prodBody"><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p><div class="price"><b>₹${p.price}</b> <s>₹${p.old}</s></div><button class="addBtn" onclick="addToCart(${p.id})">🛒 Add To Cart</button></div></div>`).join('')||'<p style="padding:0 16px">No products</p>';
  renderAdminProducts();}
 function renderAdminProducts(){
  let el=document.getElementById('adminProducts'); if(!el) return;
- el.innerHTML=products.map(p=>`<div class="admProd"><img src="${p.img}" onerror="this.src='https://picsum.photos/100/100?random=9'"><span><b>${p.name}</b><br>₹${p.price} · ${p.cat}</span><button onclick="deleteProduct(${p.id})">🗑</button></div>`).join('')||'<small>Products ഒന്നുമില്ല</small>';
+ el.innerHTML=products.map(p=>`<div class="admProd"><img src="${esc(p.img)}" onerror="this.style.visibility='hidden'"><span><b>${esc(p.name)}</b><br>₹${p.price} · ${esc(p.cat)}</span><button onclick="deleteProduct(${p.id})">🗑</button></div>`).join('')||'<small>Products ഒന്നുമില്ല</small>';
 }
-function deleteProduct(id){
+async function deleteProduct(id){
  let p=products.find(x=>x.id===id); if(!p) return;
  if(!confirm('"'+p.name+'" ഒഴിവാക്കട്ടെ?')) return;
- products=products.filter(x=>x.id!==id);
- cart=cart.filter(x=>x.id!==id);
- document.getElementById('cartCount2').textContent=cart.length; document.getElementById('cartBadge').textContent=cart.length;
- saveProducts(); render(); renderCart();
+ if(!admin||!online)return alert('Admin connection required')
+ try{await db.child('products/'+id).set(false)}catch(e){fail(e)}
 }
 function getTotal(){return cart.reduce((a,b)=>a+b.price,0)}
-function addToCart(id){let p=products.find(x=>x.id===id); if(!p) return; cart.push(p); document.getElementById('cartCount2').textContent=cart.length; document.getElementById('cartBadge').textContent=cart.length; renderCart(); alert('Added to Cart - '+p.name);}
-function renderCart(){document.getElementById('cartItems').innerHTML=cart.map(c=>`<p>${c.name} - ₹${c.price}</p>`).join(''); document.getElementById('total').textContent='Total: ₹'+getTotal(); let upi='upi://pay?pa=mashoodtnl-3@okhdfcbank&pn=Hyzcart&am='+getTotal()+'&cu=INR&tn=Hyzcart Order'; try{document.getElementById('qrImg').src='https://api.qrserver.com/v1/create-qr-code/?size=200x200&data='+encodeURIComponent(upi);}catch(e){}}
-function renderOrders(){
- let orders=[]; try{orders=JSON.parse(localStorage.getItem('hyz_orders')||'[]');}catch(e){}
- if(orders.length) document.getElementById('adminOrders').innerHTML=orders.map(o=>'<div style="background:#f6f7fb;padding:10px;border-radius:10px;margin:6px 0;white-space:pre-wrap">'+o.text+'</div>').join('');
-}
-function openModal(id){document.getElementById(id).style.display='flex'; if(id==='cartModal') renderCart(); if(id==='adminModal'){renderAdminProducts();renderOrders();}} function closeModal(id){document.getElementById(id).style.display='none'}
-function doLogin(){alert('Login Done!'); closeModal('loginModal')}
+function addToCart(id){let p=products.find(x=>x.id===id); if(!p) return; cart.push(p);countCart(); document.getElementById('cartCount2').textContent=cart.length; document.getElementById('cartBadge').textContent=cart.length; renderCart(); alert('Added to Cart - '+p.name);}
+function renderCart(){document.getElementById('cartItems').innerHTML=cart.map((c,i)=>`<p>${esc(c.name)} - ₹${c.price} <button onclick="cart.splice(${i},1);countCart();renderCart()">Remove</button></p>`).join(''); document.getElementById('total').textContent='Total: ₹'+getTotal(); let upi='upi://pay?pa=mashoodtnl-3@okhdfcbank&pn=Hyzcart&am='+getTotal()+'&cu=INR&tn=Hyzcart Order'; try{document.getElementById('qrImg').src='https://api.qrserver.com/v1/create-qr-code/?size=200x200&data='+encodeURIComponent(upi);}catch(e){}}
+function openModal(id){
+if(id==='adminModal'&&!admin){alert('Admin sign-in required');return openModal('loginModal')}
+document.getElementById(id).style.display='flex'; if(id==='cartModal') renderCart(); if(id==='adminModal'){renderAdminProducts();}} function closeModal(id){document.getElementById(id).style.display='none'}
 function selectCat(btn){selectedCat=btn.getAttribute('data-cat'); document.getElementById('catShow').innerHTML='<b>Selected: '+selectedCat+'</b>'; document.querySelectorAll('.catChip').forEach(b=>{b.style.background='#fff';b.style.color='#111'}); btn.style.background='#111';btn.style.color='#fff';}
 function previewPhoto(inp){if(inp.files&&inp.files[0]){let r=new FileReader(); r.onload=e=>{uploadedPhoto=e.target.result; let im=document.getElementById('pImgPreview'); im.src=uploadedPhoto; im.style.display='block';}; r.readAsDataURL(inp.files[0]);}}
 function copyUPI(){navigator.clipboard.writeText('mashoodtnl-3@okhdfcbank'); alert('UPI Copy ആയി!')}
 function openGPay(){window.location.href='upi://pay?pa=mashoodtnl-3@okhdfcbank&pn=Hyzcart&am='+getTotal()+'&cu=INR&tn=Hyzcart Order';}
-function addProduct(){
+async function addProduct(){
  let n=document.getElementById('pName').value.trim(), pr=Number(document.getElementById('pPrice').value||0);
  if(!n||!pr) return alert('Name & Price കൊടുക്കുക');
- products.push({id:Date.now(),name:n,price:pr,old:Number(document.getElementById('pOld').value||pr*2),cat:selectedCat,img:uploadedPhoto||document.getElementById('pImg').value||'https://picsum.photos/600/400?random=5',desc:document.getElementById('pDesc').value||''});
- saveProducts(); render();
+ if(!admin||!online||pr<=0)return alert('Check admin connection and price')
+ const item={id:Date.now(),name:n,price:pr,old:Number(document.getElementById('pOld').value||pr*2),cat:selectedCat,img:uploadedPhoto||document.getElementById('pImg').value||'https://picsum.photos/600/400?random=5',desc:document.getElementById('pDesc').value||''};
+ if(item.img.length>1800000)return alert('Use a smaller photo or URL')
+ try{await db.child('products/'+item.id).set(item)}catch(e){return fail(e)}
  ['pName','pPrice','pOld','pImg','pDesc','pImgFile'].forEach(i=>document.getElementById(i).value='');
  uploadedPhoto=''; let im=document.getElementById('pImgPreview'); im.style.display='none'; im.src='';
  alert('Product Added!');
 }
-function paymentDone(){let utr=document.getElementById('utrInput').value||'No UTR'; let pay=document.querySelector('input[name="pay"]:checked').value; let total=getTotal(); if(total<=0) return alert('Cart Empty'); let txt='NEW PAID ORDER - HYZCART\n'+cart.map(c=>c.name+' - ₹'+c.price).join('\n')+'\nTotal: ₹'+total+'\nPayment: '+pay+' - PAID\nUTR: '+utr+'\nName: '+document.getElementById('custName').value+'\nPhone: '+document.getElementById('custPhone').value+'\nAddress: '+document.getElementById('custAddr').value; let orders=JSON.parse(localStorage.getItem('hyz_orders')||'[]'); orders.push({text:txt,time:new Date().toLocaleString()}); localStorage.setItem('hyz_orders',JSON.stringify(orders)); renderOrders(); window.open('https://wa.me/919744436943?text='+encodeURIComponent(txt)); alert('Order അയച്ചു!'); cart=[]; document.getElementById('cartCount2').textContent=0; document.getElementById('cartBadge').textContent=0; closeModal('cartModal');}
-render();
+const $=id=>document.getElementById(id)
+let auth,db,admin=false,online=false,ordering=false
+const statusMsg=t=>$('sync').textContent=t
+const fail=e=>alert(e.code||e.message)
+function start(){
+ if(!window.firebase)return statusMsg('Firebase unavailable · Reload to retry')
+ firebase.initializeApp({
+ apiKey:"AIzaSyCzA_Z59ysPmjNu1-ck9oAZ_k3JGZbF9pQ",
+ authDomain:"hyzcart.firebaseapp.com",databaseURL:"https://hyzcart-default-rtdb.firebaseio.com",
+ projectId:"hyzcart",storageBucket:"hyzcart.firebasestorage.app",messagingSenderId:"902350280327",
+ appId:"1:902350280327:web:4636f9c885e9722d954a22",measurementId:"G-63D9W9G4YR"})
+ auth=firebase.auth()
+ db=firebase.database().ref('hyzcart')
+ firebase.database().ref('.info/connected').on('value',s=>{
+ online=s.val()===true
+ statusMsg(online?'Firebase connected':'Connecting to Firebase…')
+ })
+ db.child('products').on('value',s=>{
+ const list=[]
+ s.forEach(x=>{let p=x.val()
+ if(p && Number.isSafeInteger(p.id)&&String(p.id)===x.key&&typeof p.name==='string'&&Number.isFinite(p.price)&&p.price>0&&Number.isFinite(p.old))list.push(p)})
+ products=s.hasChild('1')?list:[...DEFAULT_PRODUCTS,...list]
+ cart=cart.map(c=>products.find(p=>p.id===c.id)).filter(Boolean)
+ countCart();render();if($('cartModal').style.display==='flex')renderCart()
+ },()=>statusMsg('Products unavailable · Check database rules'))
+ auth.onAuthStateChanged(async user=>{
+ admin=false;closeModal('adminModal');db.child('orders').off()
+ $('adminOrders').textContent=''
+ $('account').textContent=user?user.email+' · UID '+user.uid:'Sign in to order'
+ $('signout').hidden=!user
+ $('credentials').hidden=!!user
+ if(!user)return
+ try{
+ const owner=await db.child('ownerUid').once('value')
+ if(auth.currentUser!==user||owner.val()!==user.uid)return
+ admin=true
+ db.child('orders').on('value',s=>{
+ const rows=[];s.forEach(x=>{const o=x.val();rows.unshift(new Date(o.time).toLocaleString()+'\n'+o.text)})
+ $('adminOrders').textContent=rows.join('\n\n')||'No orders'
+ },()=>{$('adminOrders').textContent='Access denied'})
+ }catch{}
+ })
+}
+async function doLogin(create=false){
+ if(!auth)return alert('Firebase unavailable')
+ try{await auth[create?'createUserWithEmailAndPassword':'signInWithEmailAndPassword']($('email').value.trim(),$('pass').value)
+ $('pass').value='';closeModal('loginModal')}catch(e){fail(e)}
+}
+function countCart(){ $('cartBadge').textContent=$('cartCount2').textContent=$('badge').textContent=cart.length }
+function esc(v){return String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')}
+async function paymentDone(){
+ if(ordering)return
+ if(!auth?.currentUser)return openModal('loginModal')
+ if(!online||!cart.length)return alert('Check connection and cart')
+ const [name,phone,address,utr]=['custName','custPhone','custAddr','utrInput'].map(i=>$(i).value.trim())
+ const pay=document.querySelector('input[name=pay]:checked').value
+ if(!name||!address||!/^([+]91)?[6-9]\d{9}$/.test(phone.replace(/\s/g,'')))return alert('Enter name, valid Indian mobile and address')
+ if(pay==='GPay'&&!utr)return alert('Enter UPI transaction ID')
+ const txt=['HYZCART',...cart.map(p=>p.name+' ₹'+p.price),'Total ₹'+getTotal(),pay==='COD'?'Cash due on delivery':'UPI verification pending · '+utr,name,phone,address].join('\n')
+ ordering=true;$('submitOrder').disabled=true
+ try{
+ const ref=db.child('orders').push()
+ await ref.set({uid:auth.currentUser.uid,text:txt,time:firebase.database.ServerValue.TIMESTAMP})
+ cart=[];countCart();closeModal('cartModal')
+ for(const id of ['custName','custPhone','custAddr','utrInput'])$(id).value=''
+ if(confirm('Order saved '+ref.key+'\nShare order on WhatsApp?'))location.href='https://wa.me/919744436943?text='+encodeURIComponent(txt)
+ }catch(e){fail(e)}finally{ordering=false;$('submitOrder').disabled=false}
+}
+render();start()
+
+document.querySelectorAll('[name=pay]').forEach(r=>r.onchange=()=>{$('upiPanel').hidden=$('utrInput').hidden=r.value==='COD'})
 </script></body></html>
