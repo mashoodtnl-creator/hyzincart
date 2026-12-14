@@ -1,0 +1,250 @@
+<!DOCTYPE html><html lang="ml"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HYZCART · Admin</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui} body{margin:0;background:#fff;color:#111}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #eee;position:sticky;top:0;background:#fff;z-index:20}
+.logo{font-size:28px;font-weight:900} .logo span{color:#ff2a5a} .logo i{font-style:normal}
+.hamburger{border:2px solid #999;border-radius:8px;padding:6px 12px;font-size:22px;background:#fff;cursor:pointer}
+.drawer{position:fixed;top:0;left:0;right:0;background:#fff;z-index:50;padding:16px;display:none;border-bottom:1px solid #eee}
+.drawer a{display:block;padding:12px 0;font-size:18px;font-weight:600;color:#111;text-decoration:none;border-bottom:1px solid #f5f5f5;cursor:pointer}
+.catrow{display:flex;gap:8px;overflow:auto;padding:12px 16px} .catrow button{white-space:nowrap;padding:8px 16px;border-radius:20px;border:1px solid #ddd;background:#fff}
+.catrow button.active{background:#ff2a5a;color:#fff;border-color:#ff2a5a}
+.grid{padding:10px 16px;display:grid;gap:16px} .prod{border:1px solid #eee;border-radius:12px;overflow:hidden;background:#fff}
+.prod .imgwrap{position:relative;background:#f2f2f2} .prod img{width:100%;height:280px;object-fit:cover;display:block}
+.icons{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:flex;gap:10px}
+.icons span{width:48px;height:48px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 2px 8px rgba(0,0,0,.15);cursor:pointer}
+.prodBody{padding:14px;text-align:center} .prodBody h3{margin:6px 0;font-size:20px} .price{font-size:18px} .price b{font-size:22px} .price s{color:#888}
+.addBtn{background:#ff2a5a;color:#fff;border:0;padding:12px 22px;border-radius:30px;font-size:18px;font-weight:700;cursor:pointer;margin-top:10px}
+.btn2{background:#ffb400;border:0;padding:10px 14px;border-radius:10px;font-weight:700;cursor:pointer}
+input,textarea{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin:6px 0}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:14px;z-index:100}
+.modal>div{background:#fff;width:100%;max-width:430px;border-radius:16px;padding:18px;max-height:92vh;overflow:auto}
+footer{background:#222;color:#fff;padding:24px 16px;margin-top:20px}
+footer h3{font-size:22px} footer a{color:#ddd;text-decoration:none;display:block;padding:6px 0}
+.footGrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.social{display:flex;gap:10px;margin:14px 0} .social span{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff}
+.news{display:flex;background:#fff;border-radius:30px;padding:4px;margin-top:12px} .news input{border:0;flex:1} .news button{background:#ff2a5a;color:#fff;border:0;width:48px;height:48px;border-radius:50%;font-size:20px}
+.catChip{padding:10px 14px;border-radius:20px;border:2px solid #ddd;background:#fff;cursor:pointer}
+.admProd{display:flex;align-items:center;gap:8px;background:#f6f7fb;padding:8px;border-radius:10px;margin:6px 0}
+.admProd img{width:44px;height:44px;object-fit:cover;border-radius:8px}
+.admProd span{flex:1;font-size:14px}
+.admProd button{background:#e53935;color:#fff;border:0;border-radius:8px;padding:8px 10px;cursor:pointer}
+input[type=radio]{width:auto}#adminOrders{white-space:pre-wrap;overflow-wrap:anywhere}#sync{display:block;margin:8px 16px;color:#555}.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),420px));justify-content:center}body{max-width:1240px;margin:auto}button{cursor:pointer}#account{overflow-wrap:anywhere}[hidden]{display:none!important}.drawer{max-height:100vh;overflow:auto}header{flex-wrap:wrap;gap:8px}.logo{font-size:22px}.strip{display:flex;gap:8px;padding:10px 16px;flex-wrap:wrap}.strip button,.modal button,.card a{background:#eef1f6;border:0;border-radius:10px;padding:10px 13px;font-weight:650;color:#17233b;text-decoration:none;display:inline-block;margin:3px 0}.strip .primary,.modal .primary{background:#da1249;color:white}.modal>div{max-width:530px;overflow-wrap:anywhere}.modal input[type=checkbox]{width:auto;accent-color:#da1249}.card{background:#f6f7fa;border:1px solid #e1e6ee;padding:14px;border-radius:14px;margin:12px 0;line-height:1.55;white-space:pre-line}.card img{max-width:100%;max-height:175px;display:block}.card a{background:#097745;color:white}.card strong{color:#a1103b}.modal select{padding:8px;border-radius:8px}.modal h2{margin:6px 0}.modal>div>button:last-child{position:sticky;bottom:0;border:1px solid #ccd3df}#adminOrders{white-space:normal}#sheet{display:none}.card a,.card button{margin-right:6px}#orderMsg{white-space:pre-line;color:#a10e37;font-weight:600}#orderMsg:empty{display:none}#success{background:#dcfce7;color:#105735;padding:12px;border-radius:10px}
+ @media print{body>*:not(#sheet){display:none!important}#sheet{display:block;white-space:pre-line;overflow-wrap:anywhere;color:#111;line-height:1.65}#sheet h1{color:#be1847;letter-spacing:2px}#sheet section{border-block:2px solid #333;padding:18px 0;margin-bottom:30px;font-size:16px}}
+ </style></head>
+<body><article id="sheet"></article><header><div class="logo">HYZ<span>CART</span> · Admin</div><a href="./index.html">Store</a><button class="btn2" onclick="loginMode(false)">Account</button></header><small id="sync"></small><p id="notice">Checking access…</p><button id="manage" hidden class="btn2" onclick="openModal('managePanel')">Manage shop</button>
+
+<div class="modal" id="loginModal" style="z-index:200"><div><h2 id="heading">Owner email login</h2><p id="account"></p><button hidden id="signout" onclick="auth.signOut();closeModal('loginModal')">Sign out</button>
+<form id="credentials" onsubmit="event.preventDefault();doLogin()">
+ <input id="email" type="email" required autocomplete="email" placeholder="Email address">
+ <button class="primary" id="enter">Email me a login link</button><p id="linkMsg" role="status"></p></form><button onclick="closeModal('loginModal')">Close</button></div></div>
+
+<div class="modal" id="managePanel"><div><h2>Manage shop</h2><h3 id="orderCount">Orders</h3><div id="adminOrders"></div><h3>Seller settings</h3>
+<label>Commission (%)<input id="rate" type="number" min="0" max="100" step="0.01" placeholder="0–100"></label>
+<label>Seller rules<textarea id="policy" rows="6" maxlength="3000"></textarea></label><button onclick="publishTerms()">Publish terms</button>
+<h3>Review listings</h3><div id="reviews"></div>
+<h3>Products (ഒഴിവാക്കാൻ 🗑 ഞെക്കുക)</h3><div id="adminProducts"></div>
+
+<button onclick="closeModal('managePanel')">Close</button></div></div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script><script>
+const DEFAULT_PRODUCTS=[
+ {id:1,name:"Hyzin Smart Cradle",price:4999,old:9999,cat:"Cradle",img:"https://picsum.photos/600/400?random=1",desc:"Auto Swing | Tharattu | App Control"}
+];
+let products=DEFAULT_PRODUCTS.slice();
+let cart=[]; let currentCat='All'; let selectedCat='Cradle'; let uploadedPhoto='';
+
+function toggleDrawer(){let d=document.getElementById('drawer'); d.style.display=d.style.display==='block'?'none':'block'} function closeDrawer(){document.getElementById('drawer').style.display='none'}
+function filterCat(c,btn){currentCat=c; document.querySelectorAll('.catrow button').forEach(b=>b.classList.remove('active')); if(btn) btn.classList.add('active'); render();}
+function renderAdminProducts(){
+ let el=document.getElementById('adminProducts'); if(!el) return;
+ el.innerHTML=products.map(p=>`<div class="admProd"><img src="${esc(p.img)}" onerror="this.style.visibility='hidden'"><span><b>${esc(p.name)}</b><br>₹${p.price} · ${esc(p.cat)}</span><button onclick="deleteProduct(${p.id})">🗑</button></div>`).join('')||'<small>Products ഒന്നുമില്ല</small>';
+}
+async function deleteProduct(id){
+ let p=products.find(x=>x.id===id); if(!p) return;
+ if(!confirm('"'+p.name+'" ഒഴിവാക്കട്ടെ?')) return;
+ if(!admin||!online)return alert('Admin connection required')
+ try{await db.child('products/'+id).set(false)}catch(e){fail(e)}
+}
+function openModal(id){
+if(id==='managePanel'&&!admin)return
+if(id==='loginModal'&&auth?.currentUser)$('heading').textContent='My account'
+document.getElementById(id).style.display='flex'; if(id==='cartModal') renderCart(); if(id==='adminModal'){renderAdminProducts();}} function closeModal(id){if(id==='loginModal')nextPage='';document.getElementById(id).style.display='none'}
+let register=false,nextPage='',terms=null,subs=[],requests={},busy=false
+function loginMode(){
+ $('heading').textContent='Email login'
+ openModal('loginModal')
+}
+function member(page){if(auth?.currentUser)openModal(page);else{nextPage=page;loginMode(false)}}
+function fillSettings(){if(terms){$('rate').value=terms.rate;$('policy').value=terms.policy}}
+async function publishTerms(){
+ const rate=+$('rate').value,policy=$('policy').value.trim()
+ if(!$('rate').value||!$('rate').checkValidity()||!policy)return alert('Enter commission and seller rules')
+ try{await db.child('terms').set({rate,policy,version:firebase.database.ServerValue.TIMESTAMP});alert('Terms published')}catch(e){fail(e)}
+}
+function watch(q,box,fn){
+ const user=auth.currentUser
+ $(box).textContent='Loading…'
+ const cb=q.on('value',s=>{
+ if(auth.currentUser!==user)return
+ let rows=[];s.forEach(x=>{rows.push([x.key,x.val()])})
+ fn(rows.sort((a,b)=>b[1].time-a[1].time))
+ },()=>$(box).textContent='Could not load '+box+'. Check Firebase Rules and ownerUid.')
+ subs.push(()=>q.off('value',cb))
+}
+async function session(u){
+ subs.splice(0).forEach(stop=>stop());admin=false;closeModal('managePanel')
+ for(const id of ['reviews','adminOrders'])$(id).replaceChildren()
+ $('manage').hidden=true;$('account').textContent=u?.email||'Enter the Firebase owner email'
+ $('signout').hidden=!u;$('credentials').hidden=!!u
+ $('notice').textContent=u?'Checking owner access…':'Sign in with your store account'
+ if(!u)return loginMode(false)
+ try{
+ const owner=await db.child('ownerUid').once('value')
+ if(auth.currentUser!==u)return
+ if(owner.val()!==u.uid)throw Error()
+ admin=true;$('manage').hidden=false;fillSettings();$('notice').textContent='Signed in · '+u.email
+ watch(db.child('orders'),'adminOrders',rows=>ordersView(rows,true))
+ watch(db.child('listings'),'reviews',rows=>listingsView(rows,true))
+ openModal('managePanel')
+ }catch{if(auth.currentUser===u)$('notice').textContent='Owner access required. Check account and database rules.'}
+}
+function card(box,title,body){
+ const el=document.createElement('div'),b=document.createElement('strong')
+ el.className='card';b.textContent=title;el.append(b,document.createTextNode('\n'+body+'\n'));$(box).append(el);return el
+}
+function invoice(el,id,o,all){
+ const date=new Date(o.time).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'})
+ const status=o.status||'Received'
+ const print=document.createElement('button')
+ print.textContent='Invoice · Print / Save PDF'
+ print.onclick=()=>{
+ const sheet=$('sheet')
+ sheet.replaceChildren()
+ function line(tag,text){const n=document.createElement(tag);n.textContent=text;sheet.append(n)}
+ line('h1','HYZCART')
+ line('p','Kerala, India · hyzcart@gmail.com')
+ line('h2','Order invoice • '+status)
+ line('p','Order ID '+id+'\n'+date+' IST')
+ line('section',String(o.text).replace(/^HYZCART\n/,''))
+ line('small','Order summary only · Not a GST tax invoice or proof of payment.')
+ window.print()
+ }
+ el.append(print)
+ const phone=String(o.text).match(/^Phone: (.+)$/m)?.[1].replace(/\D/g,'').slice(-10)
+ if(all&&!/^[6-9]\d{9}$/.test(phone||''))return
+ const link=document.createElement('a')
+ const total=String(o.text).match(/^Total ₹[\d.]+$/m)?.[0]||''
+ const message=['HYZCART · '+id,date+' IST',total,all?'Status: '+status:'Please confirm my order.',new URL(all?'index.html':'admin.html',location.href).href].join('\n')
+ link.href='https://wa.me/'+(all?'91'+phone:'919744436943')+'?text='+encodeURIComponent(message)
+ link.target='_blank';link.rel='noopener noreferrer';link.textContent=all?'WhatsApp customer':'WhatsApp shop'
+ el.append(link)
+}
+
+function ordersView(rows,all){
+ $('orderCount').textContent='Orders · '+rows.length+'  /  New · '+rows.filter(([,o])=>!o.status||o.status==='Received').length;const box='adminOrders'
+ $(box).textContent=rows.length?'':'No orders yet'
+ for(const [id,o] of rows){
+ const el=card(box,o.status||'Received',new Date(o.time).toLocaleString()+'\nOrder ID '+id+'\n'+o.text)
+ invoice(el,id,o,all)
+ if(all){
+ const select=document.createElement('select')
+ for(const v of ['Received','Confirmed','Shipped','Delivered','Cancelled'])select.add(new Option(v,v,false,v===o.status))
+ select.onchange=()=>db.child('orders/'+id+'/status').set(select.value).catch(fail)
+ el.append(select)
+ }
+ }
+}
+function listingsView(rows,all){
+ const box=all?'reviews':'mine'
+ $(box).textContent=''
+ if(all)rows=rows.filter(([,r])=>r.status==='Pending')
+ if(!rows.length)$(box).textContent=all?'No pending listings':'No listings yet'
+ if(all)$('manage').textContent='Manage shop · '+rows.length
+ for(const [id,r] of rows){
+ const el=card(box,r.status+' · '+r.name+' · ₹'+r.price,[r.cat,r.desc,'Commission '+r.rate+'%','Accepted '+new Date(r.time).toLocaleString(),all?r.phone+' · '+r.policy:''].join('\n'))
+ const im=document.createElement('img');im.referrerPolicy='no-referrer';im.src=r.img;el.append(im)
+ if(all){
+ for(const status of ['Approved','Rejected']){
+ const b=document.createElement('button');b.textContent=status==='Approved'?'Approve & publish':'Reject'
+ b.onclick=async()=>{b.disabled=true
+ const patch={['listings/'+id+'/status']:status}
+ if(status==='Approved'){
+ const {name,price,old,cat,img,desc}=r
+ const key=Date.now()
+ patch['products/'+key]={id:key,name,price,old,cat,img,desc,listingId:id}
+ }
+ try{await db.update(patch)}catch(e){fail(e);b.disabled=false}}
+ el.append(b)
+ }
+ }else if(r.status==='Pending'){
+ const a=document.createElement('a');a.target='_blank';a.rel='noopener';a.textContent='Send approval request on WhatsApp'
+ a.href='https://wa.me/919744436943?text='+encodeURIComponent('HYZCART · Please review '+r.name+' ₹'+r.price+' · '+id+' · Manage shop: '+new URL('admin.html',location.href).href);el.append(a)
+ }
+ }
+}
+const $=id=>document.getElementById(id)
+let auth,db,admin=false,online=false,ordering=false
+const statusMsg=t=>$('sync').textContent=t
+const fail=e=>alert(e.code||e.message)
+function start(){
+ if(!window.firebase)return statusMsg('Firebase unavailable · Reload to retry')
+ const ownerApp=firebase.initializeApp({
+ apiKey:"AIzaSyCzA_Z59ysPmjNu1-ck9oAZ_k3JGZbF9pQ",
+ authDomain:"hyzcart.firebaseapp.com",databaseURL:"https://hyzcart-default-rtdb.firebaseio.com",
+ projectId:"hyzcart",storageBucket:"hyzcart.firebasestorage.app",messagingSenderId:"902350280327",
+ appId:"1:902350280327:web:4636f9c885e9722d954a22",measurementId:"G-63D9W9G4YR"},"hyzcartOwner")
+ auth=ownerApp.auth()
+ db=ownerApp.database().ref('hyzcart')
+ ownerApp.database().ref('.info/connected').on('value',s=>{
+ online=s.val()===true
+ statusMsg(online?'Firebase connected':'Connecting to Firebase…')
+ })
+ db.child('products').on('value',s=>{
+ const list=[]
+ s.forEach(x=>{let p=x.val()
+ if(p && Number.isSafeInteger(p.id)&&String(p.id)===x.key&&typeof p.name==='string'&&Number.isFinite(p.price)&&p.price>0&&Number.isFinite(p.old))list.push(p)})
+ products=s.hasChild('1')?list:[...DEFAULT_PRODUCTS,...list]
+ 
+ renderAdminProducts()
+ },()=>statusMsg('Products unavailable · Check database rules'))
+ db.child('terms').on('value',s=>{terms=s.val();if(admin)fillSettings()},()=>{$('notice').textContent='Seller settings unavailable. Check Firebase rules.'})
+ listen()
+}
+let completing=false
+async function doLogin(){
+ if(!auth)return alert('Firebase unavailable')
+ const email=$('email').value.trim()
+ $('enter').disabled=true
+ try{
+ if(completing){
+ await auth.signInWithEmailLink(email,location.href)
+ completing=false
+ window.history.replaceState(null,'',location.pathname)
+ $('enter').textContent='Email me a login link';$('linkMsg').textContent='';session(auth.currentUser)
+ closeModal('loginModal')
+ return
+ }
+ await auth.sendSignInLinkToEmail(email,{url:location.origin+location.pathname,handleCodeInApp:true})
+ $('linkMsg').textContent='Check your email. Open the link and confirm your email address.'
+ }catch(e){$('linkMsg').textContent=(e.code||e.message)+' · Check email link settings and authorized domain.'}
+ finally{$('enter').disabled=false}
+}
+function listen(){
+ completing=auth.isSignInWithEmailLink(location.href)
+ auth.onAuthStateChanged(u=>{
+ if(completing&&!u){
+ loginMode();$('enter').textContent='Confirm email';$('linkMsg').textContent='Enter the same email address to finish signing in.';return
+ }
+ if(completing&&u&&auth.isSignInWithEmailLink(location.href)){
+ loginMode();$('credentials').hidden=false;$('enter').textContent='Confirm email';$('linkMsg').textContent='Confirm your email. Switching accounts changes the visible order history.';return
+ }
+ session(u)
+ })
+}
+function esc(v){return String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')}
+$('policy').value='സ്വന്തമായി വിൽക്കാൻ അവകാശമുള്ള ഉൽപ്പന്നങ്ങൾ മാത്രം നൽകുക. യഥാർത്ഥ ഫോട്ടോയും ശരിയായ വിലയും സ്റ്റോക്ക് വിവരങ്ങളും നൽകണം. വ്യാജവും നിരോധിതവുമായ ഉൽപ്പന്നങ്ങൾ അനുവദിക്കില്ല. അഡ്മിൻ അംഗീകരിച്ചാൽ മാത്രമേ ഉൽപ്പന്നം പ്രസിദ്ധീകരിക്കൂ.'
+start()
+
+document.querySelectorAll('[name=pay]').forEach(r=>r.onchange=()=>{$('upiPanel').hidden=$('utrInput').hidden=r.value==='COD'})
+</script></body></html>
