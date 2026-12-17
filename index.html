@@ -199,6 +199,21 @@ header{flex-wrap:wrap;gap:7px;padding:4px 0 12px}.menuBtn{order:-1}#brand{width:
  #campaigns{background:#f2f5fc;color:#14243d;border-radius:14px;padding:16px;margin:16px 0}
  #campaigns summary{cursor:pointer;font-weight:800}#campaigns label{display:block;margin:10px 0}#campaigns select,#campaigns input{max-width:100%;width:100%;padding:10px;border:1px solid #ccd4df;border-radius:9px;background:white;color:#13243c}
  .campaignRow{padding:14px 0;border-top:1px solid #cdd7e6;overflow-wrap:anywhere}.campaignRow small{display:block}
+ </style><style>
+ #draftPics,#thumbs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+ #draftPics>div{width:100px}#draftPics img,#thumbs img{display:block;width:74px;height:74px;object-fit:cover;border-radius:10px}
+ #draftPics button{display:block;font-size:12px;padding:6px;margin:3px 0}
+ #thumbs button{padding:3px;border:2px solid transparent;margin:0;background:#f1f4f9;border-radius:14px}
+ #thumbs button[aria-pressed=true]{border-color:#e40051}
+ #ratingBlock{margin-top:24px;border-top:1px solid #dde3ee;text-align:left;padding:14px 0}
+ #starRow{display:flex}#starRow button{border:0;padding:0;width:44px;height:46px;font-size:32px;background:none;margin:0}
+ #reviewList article{padding:14px 0;border-top:1px solid #dfe3ea;overflow-wrap:anywhere}
+ #reviewList span{color:#bc7000}#reviewList p{white-space:pre-wrap}
+ #ratingBlock textarea,#ratingBlock input{width:100%;padding:12px;margin:5px 0;border:1px solid #ced7e6;border-radius:10px}
+ #ratingBlock textarea{min-height:90px}#reviewNote{color:#324365}
+ #zoomNav{position:sticky;top:0;left:0;background:white;color:#14243d;z-index:2;display:flex;gap:6px;align-items:center;justify-content:space-between}
+ #zoomNav button{padding:10px;margin:0}#zoomCount{white-space:nowrap}
+ .prodBody p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
  </style></head>
 <body class="index"><div id="launch" aria-hidden="true"><div class="stage"><span class="piece" style="--delay:0ms;clip-path:inset(58% 77.20% 16% 0%)"></span><span class="piece" style="--delay:110ms;clip-path:inset(58% 63.15% 16% 22.8%)"></span><span class="piece" style="--delay:220ms;clip-path:inset(58% 51.75% 16% 36.85%)"></span><span class="piece" style="--delay:330ms;clip-path:inset(58% 38.75% 16% 48.25%)"></span><span class="piece" style="--delay:440ms;clip-path:inset(58% 25.65% 16% 61.25%)"></span><span class="piece" style="--delay:550ms;clip-path:inset(58% 16.40% 16% 74.35%)"></span><span class="piece" style="--delay:660ms;clip-path:inset(58% 0.00% 16% 83.6%)"></span><span class="piece monogram" style="clip-path:polygon(0 0,100% 0,100% 27.5%,55% 27.5%,53% 22%,44% 19%,44% 25%,50% 26%,54.5% 43%,53% 48%,55.9% 57%,0 57%)"></span><span class="piece trolley" style="clip-path:polygon(44% 19%,53% 22%,55% 27.5%,100% 27.5%,100% 57%,55.9% 57%,53% 48%,54.5% 43%,50% 26%,44% 25%)"></span><img alt="Hyzcart" id="launchImage"></div></div><article id="sheet"></article>
 
@@ -231,10 +246,16 @@ header{flex-wrap:wrap;gap:7px;padding:4px 0 12px}.menuBtn{order:-1}#brand{width:
 
 <div class="modal" id="details" role="dialog" aria-modal="true" aria-labelledby="detailName" onclick="if(event.target===this)closeDetails()"><div>
   <button id="detailClose" onclick="closeDetails()">← Back to shop</button>
-  <button id="photoButton" onclick="zoomPhoto()"><img id="detailImg" alt="">Tap to enlarge photo ↗</button>
+  <button id="photoButton" onclick="zoomPhoto()"><img id="detailImg" alt="">Tap to enlarge photo ↗</button><div id="thumbs"></div>
   <div class="eyebrow" id="detailCat"></div><h2 id="detailName"></h2><div class="price" id="detailPrice"></div>
-  <h3>Product details</h3><p id="detailText"></p><div id="detailActions"></div></div></div>
-  <div id="fullPhoto" class="modal" role="dialog" aria-label="Full product photo" onclick="if(event.target===this)closeModal('fullPhoto')"><div><button onclick="closeModal('fullPhoto')">× Close photo</button><img id="zoomImg" onclick="this.classList.toggle('big')" alt=""></div></div>
+  <h3>Product details</h3><p id="detailText"></p><div id="detailActions"></div><section id="ratingBlock"><h3>Ratings &amp; reviews</h3><strong id="ratingLabel"></strong>
+  <div id="starRow" aria-label="Your rating"></div>
+  <input id="reviewBy" maxlength="40" placeholder="Public display name (optional)">
+  <textarea id="reviewBody" maxlength="600" placeholder="Share your experience (optional)"></textarea>
+  <small>Public review · Avoid phone numbers or private details. Posting again replaces your previous review for this product.</small><br>
+  <button id="sendRating" class="primary" onclick="postReview()">Save rating &amp; review</button>
+  <p id="reviewNote" role="status"></p><div id="reviewList"></div></section></div></div>
+  <div id="fullPhoto" class="modal" role="dialog" aria-label="Full product photo" onclick="if(event.target===this)closeModal('fullPhoto')"><div><div id="zoomNav"><button onclick="closeModal('fullPhoto')">× Close</button><button onclick="switchPhoto(slide-1)">←</button><span id="zoomCount"></span><button onclick="switchPhoto(slide+1)">→</button></div><img id="zoomImg" onclick="this.classList.toggle('big')" alt=""></div></div>
   <div id="tracking" class="modal"><div><h2>Track your order</h2><input id="trackQuery" type="search" placeholder="Order ID" oninput="trackId=this.value.trim();drawTracking()"><div id="trackList"></div><button onclick="closeModal('tracking')">Close</button></div></div>
   <!-- CART -->
 <div class="modal" id="cartModal"><div><h2 id="cartTitle">Your Cart</h2><p id="authTip">Guest checkout · No login needed</p><div id="cartItems"></div><h3 id="total">Total: ₹0</h3>
@@ -260,8 +281,10 @@ header{flex-wrap:wrap;gap:7px;padding:4px 0 12px}.menuBtn{order:-1}#brand{width:
 <button type="button" class="catChip" data-cat="Home" onclick="selectCat(this)">Home</button>
 <button type="button" class="catChip" data-cat="Fashion" onclick="selectCat(this)">Fashion</button>
 </div><p id="catShow"><b>Selected: Cradle</b></p></div>
-<div style="border:2px dashed #ff2a5a;padding:12px;border-radius:12px;background:#fff5f7"><b>📷 Product Photo</b><p>👇 Method 1: Gallery ൽ നിന്ന്</p><input type="file" id="pImgFile" accept="image/*" onchange="previewPhoto(this)" style="display:block;width:100%;padding:10px;background:#fff;border:1px solid #ddd;border-radius:10px"><img id="pImgPreview" style="width:100%;max-height:160px;object-fit:cover;border-radius:10px;display:none;margin-top:6px"><p>Method 2: Photo Link Paste ചെയ്യുക</p></div>
-<input id="pImg" placeholder="Photo Link (URL) Paste ചെയ്യുക"><textarea id="pDesc" placeholder="Description"></textarea>
+<fieldset style="min-width:0;border:1px solid #dce3ed;border-radius:12px"><legend>Product photos · 1–4</legend>
+ <input id="pImgFile" type="file" multiple accept="image/jpeg,image/png,image/webp" onchange="pickPics(this)">
+ <div id="draftPics"></div><small id="photoStatus">Choose photos together or one at a time</small>
+ <input type="url" id="pImg" placeholder="https://… photo link"><button type="button" onclick="try{addURLPic($('pImg'))}catch(e){alert(e.message)}">Add link</button></fieldset><textarea id="pDesc" placeholder="Description"></textarea>
 <input id="sellerPhone" type="tel" placeholder="Seller WhatsApp · 10 digits">
 <div class="card"><b>വിൽപ്പന നിബന്ധനകൾ</b><p id="termsText"></p><strong id="fee"></strong><p id="net"></p><label><input type="checkbox" id="agree"> നിബന്ധനകളും കമ്മീഷനും വായിച്ച് അംഗീകരിക്കുന്നു.</label></div>
 <button class="btn2" style="background:#ff2a5a;color:#fff;width:100%" id="submitListing" onclick="addProduct()">Submit for approval</button>
@@ -311,7 +334,54 @@ function actions(p){
  if(!stockOf(p))return '<div class="purchase"><button class="unavailable" disabled>Out of stock</button></div>'
  return `<div class="purchase"><button class="addBtn" data-key="${esc(p.id)}" onclick="addToCart(this.dataset.key)">Add to cart</button><button class="buy" data-key="${esc(p.id)}" onclick="buyNow(this.dataset.key)">Buy Now →</button></div>`
 }
-function closeDetails(){
+let slide=0,stars=0,unsubscribeReviews=null,reviewSet=[],writing=false
+function switchPhoto(i){
+ const p=findItem(viewed);if(!p)return
+ const a=photoList(p);slide=a.length?(i+a.length)%a.length:0
+ for(const k of ['detailImg','zoomImg']){
+ const im=$(k);im.alt=p.name
+ if(im.getAttribute('src')!==a[slide])im.src=a[slide]||''
+ }
+ $('zoomImg').classList.remove('big')
+ $('zoomCount').textContent=a.length?(slide+1)+' / '+a.length:''
+ $('thumbs').innerHTML=a.map((url,j)=>'<button type="button" aria-label="Photo '+(j+1)+'" aria-pressed="'+(j===slide)+'" onclick="switchPhoto('+j+');zoomPhoto()"><img alt="" src="'+esc(url)+'"></button>').join('')
+}
+function rateIt(n){
+ stars=n
+ $('starRow').innerHTML=[1,2,3,4,5].map(i=>'<button type="button" aria-label="'+i+' stars" aria-pressed="'+(n===i)+'" onclick="rateIt('+i+')" style="color:'+(i<=n?'#e28a00':'#798599')+'">'+(i<=n?'★':'☆')+'</button>').join('')
+}
+function drawFeedback(){
+ const n=reviewSet.length
+ $('ratingLabel').textContent=n?'★ '+(reviewSet.reduce((a,r)=>a+r.stars,0)/n).toFixed(1)+' / 5 · '+n+' ratings':'No ratings yet'
+ $('reviewList').innerHTML=reviewSet.map(r=>'<article><b>'+esc(r.by)+'</b> · <span>'+'★'.repeat(r.stars)+'</span><small> '+new Date(r.time).toLocaleDateString('en-IN')+'</small><p>'+esc(r.body)+'</p></article>').join('')
+}
+function startReviews(id){
+ unsubscribeReviews?.();unsubscribeReviews=null;reviewSet=[];drawFeedback();rateIt(0)
+ $('reviewBy').value='';$('reviewBody').value='';$('reviewNote').textContent=''
+ if(!db)return
+ const ref=db.child('feedback/'+id)
+ const cb=ref.on('value',snap=>{
+ if(viewed!==id)return
+ const rows=[];snap.forEach(child=>{const r=child.val();if(Number.isInteger(r.stars)&&r.stars>=1&&r.stars<=5)rows.push(r)})
+ reviewSet=rows.sort((a,b)=>b.time-a.time);drawFeedback()
+ },()=>{$('ratingLabel').textContent='Reviews unavailable · Check Firebase rules'})
+ unsubscribeReviews=()=>ref.off('value',cb)
+}
+async function postReview(){
+ const id=viewed,score=stars,by=$('reviewBy').value.trim()||'Customer',body=$('reviewBody').value.trim()
+ if(!score)return $('reviewNote').textContent='Choose 1–5 stars.'
+ if(!online||!id)return $('reviewNote').textContent='Wait for Firebase connection.'
+ if(writing)return
+ writing=true;$('sendRating').disabled=true
+ try{
+ const u=await guest()
+ await db.child('feedback/'+id+'/'+u.uid).set({stars:score,by,body,time:firebase.database.ServerValue.TIMESTAMP})
+ if(viewed===id){$('reviewNote').textContent='Review saved ✓';$('reviewBody').value='';rateIt(0)}
+ }catch(e){if(viewed===id)$('reviewNote').textContent='Could not save · '+(e.code||e.message)}
+ finally{writing=false;$('sendRating').disabled=false}
+}
+
+function closeDetails(){unsubscribeReviews?.();unsubscribeReviews=null;
  viewed=null;closeModal('fullPhoto');closeModal('details')
 }
 function detail(id,refresh=false){
@@ -323,10 +393,8 @@ function detail(id,refresh=false){
  $('detailText').textContent=p.desc||'No description available.'
  $('detailPrice').innerHTML='<b>₹'+p.price.toLocaleString('en-IN')+'</b>'+(p.old>p.price?' <s>₹'+p.old.toLocaleString('en-IN')+'</s>':'')+' '+availability(p)+saleLabel(p)
  $('detailActions').innerHTML=actions(p)
- for(const k of ['detailImg','zoomImg']){
- const im=$(k);im.alt=p.name
- if(im.getAttribute('src')!==p.img)im.src=p.img
- }
+ switchPhoto(refresh?slide:0)
+ if(!refresh)startReviews(viewed)
  if(!refresh){openModal('details');$('details').firstElementChild.scrollTop=0;$('detailClose').focus()}
 }
 function zoomPhoto(){
@@ -389,7 +457,6 @@ if(id==='managePanel'&&!admin)return
 if(id==='loginModal'&&auth?.currentUser?.email)$('heading').textContent='My account'
 document.getElementById(id).style.display='flex'; if(id==='cartModal'){renderCart();$('cartModal').firstElementChild.scrollTop=0;} } function closeModal(id){if(id==='cartModal'){if(ordering)return;direct=null;$('orderMsg').textContent=''}if(id==='history')$('success').hidden=true;if(id==='loginModal')nextPage='';document.getElementById(id).style.display='none'}
 function selectCat(btn){selectedCat=btn.getAttribute('data-cat'); document.getElementById('catShow').innerHTML='<b>Selected: '+selectedCat+'</b>'; document.querySelectorAll('.catChip').forEach(b=>{b.style.background='#fff';b.style.color='#111'}); btn.style.background='#111';btn.style.color='#fff';}
-function previewPhoto(inp){if(inp.files&&inp.files[0]){let r=new FileReader(); r.onload=e=>{uploadedPhoto=e.target.result; let im=document.getElementById('pImgPreview'); im.src=uploadedPhoto; im.style.display='block';}; r.readAsDataURL(inp.files[0]);}}
 function copyUPI(){navigator.clipboard.writeText('mashoodtnl-3@okhdfcbank'); alert('UPI Copy ആയി!')}
 function openGPay(){if(stockIssue(basket())||!basket().length)return alert('Check stock and quantity');window.location.href='upi://pay?pa=mashoodtnl-3@okhdfcbank&pn=Hyzcart&am='+getTotal()+'&cu=INR&tn=Hyzcart Order';}
 let register=false,nextPage='',terms=null,subs=[],requests={},busy=false
@@ -710,14 +777,15 @@ if(r.status==='Pending'){
 }
 async function addProduct(){
  if(!terms||busy||!$('agree').checked||!online||!auth.currentUser)return alert('Check agreement, login and connection')
- const val=id=>$(id).value.trim(),name=val('pName'),price=+val('pPrice'),old=+val('pOld')||price,phone=val('sellerPhone'),img=uploadedPhoto||val('pImg'),desc=val('pDesc')
+ const val=id=>$(id).value.trim(),name=val('pName'),price=+val('pPrice'),old=+val('pOld')||price,phone=val('sellerPhone'),desc=val('pDesc')
  if(!name||name.length>100||!(price>0)||old<price||desc.length>1500||!/^\d{10}$/.test(phone))return alert('Check name, price, description and 10-digit phone')
- if(!/^(https:\/\/|data:image\/(png|jpeg|webp);base64,)/i.test(img)||img.length>1800000)return alert('Use a smaller JPG, PNG, WebP or HTTPS photo URL')
+ let pics;try{pics=collectPics($('pImg'))}catch(e){return alert(e.message)}
+ const img=pics[0]
  busy=true;allow()
  try{
- await db.child('listings').push().set({...terms,name,price,old,phone,img,desc,cat:selectedCat,uid:auth.currentUser.uid,agreed:true,status:'Pending',time:firebase.database.ServerValue.TIMESTAMP})
+ await db.child('listings').push().set({...terms,name,price,old,phone,img,...imageFields(pics),desc,cat:selectedCat,uid:auth.currentUser.uid,agreed:true,status:'Pending',time:firebase.database.ServerValue.TIMESTAMP})
  for(const id of ['pName','pPrice','pOld','pImg','pDesc','pImgFile'])$(id).value=''
- uploadedPhoto='';$('pImgPreview').style.display='none';showTerms()
+ resetAlbum(null);showTerms()
  $('mine').scrollIntoView({block:'center'})
  alert('Saved for review. Tap the WhatsApp button under My listings and press Send to notify the admin.')
  }catch(e){fail(e)}finally{busy=false;allow()}
@@ -766,13 +834,67 @@ function availability(p){
 }
 function findItem(id){return products.find(p=>String(p.id)===String(id))}
 
+let draftPics=[],photoVersion=0,processingPics=false
+function photoList(p){return [p?.img,p?.photo2,p?.photo3,p?.photo4].filter(x=>typeof x==='string'&&x)}
+function imageFields(a){return Object.fromEntries(a.slice(1,4).map((url,i)=>['photo'+(i+2),url]))}
+function resetAlbum(p){
+ photoVersion++;processingPics=false;draftPics=photoList(p);drawDraft()
+}
+function drawDraft(){
+ $('photoStatus').textContent=processingPics?'Preparing photos…':draftPics.length+' / 4 photos · First photo is the cover'
+ $('draftPics').innerHTML=draftPics.map((url,i)=>'<div><img alt="Photo '+(i+1)+'" src="'+esc(url)+'"><button type="button" onclick="removePic('+i+')">Remove</button>'+(i?'<button type="button" onclick="coverPic('+i+')">Set cover</button>':'')+'</div>').join('')
+}
+function removePic(i){if(!processingPics){draftPics.splice(i,1);drawDraft()}}
+function coverPic(i){if(!processingPics){draftPics.unshift(...draftPics.splice(i,1));drawDraft()}}
+function addURLPic(input){
+ const url=input.value.trim()
+ if(processingPics)throw Error('Please wait for photos')
+ if(!url)return
+ if(!/^https:\/\//i.test(url)||url.length>8000||!new URL(url).hostname)throw Error('Use an HTTPS photo link')
+ if(draftPics.length>=4)throw Error('Maximum 4 photos')
+ draftPics.push(url);input.value='';drawDraft()
+}
+async function compressPhoto(file){
+ if(!/^image\/(jpeg|webp|png)$/i.test(file.type)||file.size>15000000)throw Error('Choose JPG, PNG or WebP up to 15 MB each')
+ const src=URL.createObjectURL(file),pic=new Image()
+ try{
+ pic.src=src;await pic.decode()
+ const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d')
+ for(const edge of [1440,1120,880,640]){
+ const scale=Math.min(1,edge/Math.max(pic.naturalWidth,pic.naturalHeight))
+ canvas.width=Math.max(1,Math.round(pic.naturalWidth*scale));canvas.height=Math.max(1,Math.round(pic.naturalHeight*scale))
+ ctx.fillStyle='white';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(pic,0,0,canvas.width,canvas.height)
+ const data=canvas.toDataURL('image/jpeg',.83)
+ if(data.startsWith('data:image/jpeg;')&&data.length<=650000)return data
+ }
+ throw Error('Photo too large')
+ }finally{URL.revokeObjectURL(src)}
+}
+async function pickPics(input){
+ const files=Array.from(input.files);input.value=''
+ if(processingPics)return alert('Please wait for photos')
+ if(files.length+draftPics.length>4)return alert('Select up to 4 photos in total')
+ const token=photoVersion
+ processingPics=true;drawDraft()
+ try{
+ const ready=[]
+ for(const file of files)ready.push(await compressPhoto(file))
+ if(token===photoVersion)draftPics.push(...ready)
+ }catch(e){alert(e.message)}finally{if(token===photoVersion){processingPics=false;drawDraft()}}
+}
+function collectPics(input){
+ addURLPic(input)
+ if(!draftPics.length)throw Error('Add at least one product photo')
+ return draftPics.slice()
+}
+
 function productOf(key,p){
  if(!p||typeof p.name!=='string'||!p.name.trim())return null
  if(p.status && ['pending','rejected','deleted','hidden'].includes(String(p.status).toLowerCase()))return null
  const amount=v=>Number(String(v??'').replace(/[₹,\s]/g,''))
  const price=amount(p.price),old=amount(p.old)
  if(!Number.isFinite(price)||price<=0)return null
- return {basePrice:price,baseOld:Number.isFinite(old)&&old>price?old:price,sale:p.sale||null,stock:stockOf(p)===Infinity?null:stockOf(p),id:String(key),name:p.name.trim(),price,old:Number.isFinite(old)&&old>price?old:price,cat:String(p.cat||'Other').trim(),desc:String(p.desc||''),img:String(p.img||''),listingId:String(p.listingId||''),publishedAt:Number(p.publishedAt)||Number(key)||0}
+ return {basePrice:price,baseOld:Number.isFinite(old)&&old>price?old:price,sale:p.sale||null,stock:stockOf(p)===Infinity?null:stockOf(p),id:String(key),name:p.name.trim(),price,old:Number.isFinite(old)&&old>price?old:price,cat:String(p.cat||'Other').trim(),desc:String(p.desc||''),img:String(p.img||''),...imageFields(photoList(p)),listingId:String(p.listingId||''),publishedAt:Number(p.publishedAt)||Number(key)||0}
 }
 function catalog(snapshot){
  const list=[]
